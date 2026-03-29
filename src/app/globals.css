@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-nursery-cream: #fefce8;
+  --color-nursery-brown: #78350f;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+video {
+  object-fit: cover;
+}
