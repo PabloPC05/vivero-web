@@ -1,7 +1,18 @@
 import type { Metadata } from 'next';
+import { Playfair_Display, DM_Sans } from 'next/font/google';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import './globals.css';
+
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  variable: '--font-display',
+});
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  variable: '--font-sans',
+});
 
 export const metadata: Metadata = {
   title: {
@@ -22,11 +33,11 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: React.Node;
 }) {
   return (
-    <html lang="es">
-      <body className="min-h-dvh flex flex-col bg-green-50 font-sans antialiased">
+    <html lang="es" className={`${playfair.variable} ${dmSans.variable}`}>
+      <body className="min-h-dvh flex flex-col bg-background font-sans antialiased text-foreground">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
